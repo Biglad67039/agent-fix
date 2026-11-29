@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Fix Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: matchday broadcast desk, confident and plain
+   IDEA: a stadium control room where one football travels the whole production line
+   PICTURE: animated pitch pipeline with two talking presenters
+   COLOUR and TYPE: client palette on near-black pitch, Bricolage headings, Instrument body
+   LAYOUT: hero scene, flow, demo, answers, method, trust, proof, questions */
+:root{--bg:#020D0A;--ink:#F6FCF7;--gold:#FFD16B;--mint:#4CF0A8;--sky:#84D2FF;--mute:#a9bdb2;--line:rgba(246,252,247,.12);--card:rgba(246,252,247,.04)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch;color:#dbe8e0}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:radial-gradient(1200px 600px at 80% 0%,rgba(76,240,168,.14),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(132,210,255,.10),transparent 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.lead{font-size:19px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mint);background:rgba(76,240,168,.06)}
+.scene{width:100%;aspect-ratio:16/11;border-radius:22px;background:linear-gradient(160deg,#04221a,#02120d);border:1px solid var(--line);overflow:hidden;position:relative}
+.scene svg{width:100%;height:100%;display:block}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;transition:border-color .4s,background .4s,transform .4s}
+.step .n{color:var(--gold)}
+.step.on{border-color:var(--mint);background:rgba(76,240,168,.08);transform:translateY(-3px)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=range]{width:100%;accent-color:var(--mint);height:44px}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(40px,6vw,64px);font-weight:800;color:var(--mint);line-height:1}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.out div{border:1px solid var(--line);border-radius:14px;padding:14px}
+.out b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;color:var(--sky)}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.bar{height:10px;border-radius:99px;background:rgba(246,252,247,.08);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));transition:width .5s}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500}
+td:first-child{font-weight:600;width:24%}
+ol.work{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:w}
+ol.work li{counter-increment:w;border-left:3px solid var(--sky);padding:6px 0 6px 18px}
+ol.work li::before{content:"Step " counter(w);display:block;color:var(--sky);font-family:"JetBrains Mono",monospace;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.card h3{color:var(--mint)}
+.gold h3{color:var(--gold)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.q{border:1px dashed rgba(255,209,107,.5);border-radius:16px;padding:20px}
+.q span{color:var(--gold)}
+footer{padding:30px max(5vw,16px);color:var(--mute);border-top:1px solid var(--line)}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;margin:4px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Instrument Sans";cursor:pointer}.chip.on{border-color:var(--mint);background:rgba(76,240,168,.12);color:var(--mint)}.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--mint)}.auto li{margin:8px 0;padding:10px 14px;border-left:3px solid var(--mint);background:rgba(76,240,168,.05);border-radius:0 10px 10px 0;list-style:none}.auto{padding:0;margin:12px 0 0}.talkA{animation:talk 3.2s infinite}
+.talkB{animation:talk 3.2s 1.6s infinite}
+@keyframes talk{0%,45%{opacity:1;transform:translateY(0)}50%,100%{opacity:0;transform:translateY(4px)}}
+@media(max-width:900px){.hgrid,.demo{grid-template-columns:minmax(0,1fr)}.grid6,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid6,.cards,.qs,ol.work,.out{grid-template-columns:minmax(0,1fr)}table{font-size:14px}thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0;width:auto!important}td:first-child{color:var(--gold)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <div class="wrap hgrid">
+    <div class="h-in">
+      <p class="mono" style="color:var(--gold)">Proposal: Fix the GoHighLevel and n8n AI agent</p>
+      <h1>Somewhere between GoHighLevel and n8n, your AI agent is dropping the ball.</h1>
+      <p class="lead">I will trace one real message through every hop, find exactly where it breaks, fix it, and hand you a short note on what was wrong and what changed.</p>
+      <div class="tags mono"><span class="tag">GoHighLevel</span><span class="tag">n8n</span><span class="tag">Webhooks</span><span class="tag">Python</span><span class="tag">OpenAI and Anthropic</span></div>
+    </div>
+    <div class="scene h-in" aria-label="Animated illustration of a message travelling from GoHighLevel through n8n and the AI back to the lead">
+      <svg viewBox="0 0 640 440" role="img">
+        <defs><linearGradient id="col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2b22"/><stop offset="1" stop-color="#061a14"/></linearGradient>
+        <path id="hop" d="M90 220 L230 220 L370 220 L510 220"/>
+        <path id="back" d="M510 250 C470 360 150 360 90 250"/></defs>
+        <g font-family="JetBrains Mono" font-size="12" text-anchor="middle">
+          <rect x="40" y="180" width="100" height="80" rx="14" fill="url(#col)" stroke="#84D2FF"/><text x="90" y="216" fill="#84D2FF">GoHighLevel</text><text x="90" y="234" fill="#a9bdb2">lead message</text>
+          <rect x="180" y="180" width="100" height="80" rx="14" fill="url(#col)" stroke="#4CF0A8"/><text x="230" y="216" fill="#F6FCF7">Webhook</text><text x="230" y="234" fill="#a9bdb2">payload</text>
+          <rect x="320" y="180" width="100" height="80" rx="14" fill="url(#col)" stroke="#4CF0A8"/><text x="370" y="216" fill="#F6FCF7">n8n</text><text x="370" y="234" fill="#a9bdb2">workflow</text>
+          <rect x="460" y="180" width="100" height="80" rx="14" fill="url(#col)" stroke="#FFD16B"/><text x="510" y="216" fill="#FFD16B">AI agent</text><text x="510" y="234" fill="#a9bdb2">reply</text>
+        </g>
+        <use href="#hop" fill="none" stroke="rgba(132,210,255,.35)" stroke-width="2" stroke-dasharray="5 7"/>
+        <use href="#back" fill="none" stroke="rgba(76,240,168,.35)" stroke-width="2" stroke-dasharray="5 7"/>
+        <circle r="9" fill="#84D2FF"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#hop"/></animateMotion></circle>
+        <circle r="9" fill="#4CF0A8"><animateMotion dur="4s" begin="2s" repeatCount="indefinite"><mpath href="#back"/></animateMotion></circle>
+        <g transform="translate(300 160)" class="pulse"><circle r="16" fill="rgba(255,90,90,.15)" stroke="#ff8a8a"/><text y="5" font-family="JetBrains Mono" font-size="16" fill="#ff8a8a" text-anchor="middle">!</text></g>
+        <g transform="translate(300 120)"><rect x="-88" y="-18" width="176" height="30" rx="15" fill="rgba(255,138,138,.1)" stroke="#ff8a8a"/><text y="2" font-family="Instrument Sans" font-size="13" fill="#ff8a8a" text-anchor="middle">Break found here, then fixed</text></g>
+        <text x="300" y="390" font-family="JetBrains Mono" font-size="12" fill="#a9bdb2" text-anchor="middle">Reply delivered back to the lead</text>
+        <g transform="translate(320 50)"><rect x="-120" y="-20" width="240" height="40" rx="20" fill="rgba(76,240,168,.1)" stroke="#4CF0A8"/><text y="5" font-family="Instrument Sans" font-size="14" fill="#4CF0A8" text-anchor="middle">Every hop checked, end to end</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band rv"><div class="wrap">
+  <h2>How the fix runs</h2>
+  <p>Six steps, done in order, so nothing is guessed.</p>
+  <div class="grid6" id="flow"></div>
+</div></section>
+
+<section class="band rv" style="background:rgba(132,210,255,.04)"><div class="wrap">
+  <h2>Try it: what is your agent doing?</h2>
+  <p>Pick the symptom you are seeing. The panel shows where I would look first and what I would check.</p>
+  <div class="demo">
+    <div class="panel"><label>Symptom</label><div id="sy"></div></div>
+    <div class="panel"><p class="mono" style="color:var(--gold)">Likely cause</p><h3 id="cause"></h3><ul class="auto" id="checks"></ul><p class="note">Example diagnosis paths. The real cause is confirmed from your logs.</p></div>
+  </div>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Your questions, answered</h2>
+  <table><thead><tr><th>You asked</th><th>My answer</th></tr></thead><tbody>
+    <tr><td>A similar GoHighLevel and n8n job</td><td>I built a lead sync that moves new GoHighLevel leads into ActiveCampaign automatically through webhooks, and I have built GoHighLevel workflow and AI automation across several brands. Webhook payloads, triggers and API auth are the parts I work in daily.</td></tr>
+    <tr><td>Availability this week</td><td>Available this week. I can start as soon as I have access.</td></tr>
+    <tr><td>What you get back</td><td>A working agent tested end to end, plus a short written note of what was broken and what I changed.</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band rv" style="background:rgba(76,240,168,.04)"><div class="wrap">
+  <h2>How I would work</h2>
+  <ol class="work">
+    <li><h3>Get read access</h3>GoHighLevel sub account, the n8n workflows and their execution history.</li>
+    <li><h3>Reproduce the issue</h3>Send one test message and watch where it stops or goes wrong.</li>
+    <li><h3>Inspect every payload</h3>Compare what GoHighLevel sends with what n8n and the AI step expect.</li>
+    <li><h3>Fix the root cause</h3>Webhook, auth, mapping, Python or prompt, whichever it truly is.</li>
+    <li><h3>Test end to end</h3>Several test leads through the full flow, including edge cases.</li>
+    <li><h3>Document the change</h3>A short note so you know exactly what was wrong and what changed.</li>
+  </ol>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Careful with your live agent</h2>
+  <div class="cards">
+    <div class="card"><h3>Backup first</h3><p>I export the n8n workflows before touching anything, so we can roll back in one step.</p></div>
+    <div class="card"><h3>Test contacts only</h3><p>Debugging runs on test leads, so real leads never get odd messages.</p></div>
+    <div class="card"><h3>Error alerts added</h3><p>A failed step sends you an alert, so the next break is caught the same day.</p></div>
+  </div>
+</div></section>
+
+<section class="band rv" style="background:rgba(255,209,107,.04)"><div class="wrap">
+  <h2>What you gain, and why me</h2>
+  <div class="cards">
+    <div class="card gold"><h3>Leads answered again</h3><p>Your agent replies and qualifies leads the way it was built to.</p></div>
+    <div class="card gold"><h3>Root cause, not a patch</h3><p>I fix the real break and tell you why it happened.</p></div>
+    <div class="card gold"><h3>Ready for the next project</h3><p>I already work across GoHighLevel, n8n and AI APIs, so ongoing work needs no ramp up.</p></div>
+  </div>
+  <h3 style="margin-top:34px">Similar work</h3>
+  <div class="cards">
+    <div class="card"><h3>GoHighLevel to ActiveCampaign sync</h3><p>Webhook based lead sync between the two platforms for a spa business.</p></div>
+    <div class="card"><h3>Multi brand GoHighLevel automation</h3><p>Workflows, triggers and AI automation across several brands.</p></div>
+    <div class="card"><h3>WhatsApp report automation</h3><p>Weekly Meta and Google Ads reports delivered automatically on WhatsApp.</p></div>
+  </div>
+</div></section>
+
+<section class="band rv"><div class="wrap">
+  <h2>Two things I need to know</h2>
+  <div class="qs">
+    <div class="q"><span class="mono">Question 1</span><p style="margin-top:8px">What does the agent do wrong right now: no reply, wrong reply, or a reply that never reaches the lead?</p></div>
+    <div class="q"><span class="mono">Question 2</span><p style="margin-top:8px">Is n8n self hosted or n8n Cloud, and which AI provider does the agent call?</p></div>
+  </div>
+</div></section>
+
+<footer class="mono">Prepared by Toheeb</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const steps=[["Access","Read access to GoHighLevel and n8n."],["Reproduce","One test message, watched hop by hop."],["Inspect","Compare every payload and response."],["Fix","Repair the real cause."],["Test","Full flow with several test leads."],["Document","Short note of what changed."]];
+const flow=document.getElementById('flow');
+flow.innerHTML=steps.map((s,i)=>'<div class="step'+(i?'':' on')+'"><div class="n mono">Step '+(i+1)+'</div><h3>'+s[0]+'</h3><p style="margin:0">'+s[1]+'</p></div>').join('');
+const els=[...flow.children];let k=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{els[k].classList.remove('on');k=(k+1)%els.length;els[k].classList.add('on')},2200);
+const sy=[["Agent never replies","The webhook is not reaching n8n",["Is the GoHighLevel workflow trigger still firing","Does the webhook URL point to the production n8n URL, not the test URL","Is the n8n workflow switched on"]],["Wrong or empty reply","The payload fields are mapped wrongly",["Compare the incoming payload with the field names n8n expects","Check the message text actually reaches the AI step","Review the prompt and the conversation history passed in"]],["Reply never reaches the lead","The send back to GoHighLevel fails",["Check the GoHighLevel API key or token has not expired","Confirm the contact and conversation ids are correct","Check the SMS or WhatsApp channel is connected"]],["Works sometimes","A timeout or rate limit",["Look for failed runs in n8n execution history","Check AI API response times and limits","Add retries and an error alert"]]];
+let cur=0;const $=id=>document.getElementById(id);
+const draw=()=>{$('sy').innerHTML=sy.map((s,i)=>'<button class="chip'+(i===cur?' on':'')+'" data-s="'+i+'">'+s[0]+'</button>').join('');$('cause').textContent=sy[cur][1];$('checks').innerHTML=sy[cur][2].map(c=>'<li>'+c+'</li>').join('');};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){cur=+b.dataset.s;draw();}});draw();
+if(window.gsap&&!reduce){gsap.registerPlugin(ScrollTrigger);gsap.from('.h-in',{y:30,opacity:0,duration:.9,stagger:.15,ease:'power3.out'});document.querySelectorAll('.rv').forEach(s=>gsap.from(s,{y:40,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:s,start:'top 85%'}}));}
+}
+</script>
+</body>
+</html>
